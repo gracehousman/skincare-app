@@ -1,0 +1,512 @@
+[
+  {
+    "product_id": "P420652",
+    "product_name": "Lip Sleeping Mask Intense Hydration with Vitamin C",
+    "brand_name": "LANEIGE",
+    "price": 24.0,
+    "total_reviews": 16138,
+    "total_recommended": 13191,
+    "p_recommended": 0.8173875325319122,
+    "tag_counts": {
+      "dry": {
+        "recommended": 4117,
+        "not_recommended": 1079,
+        "total": 5196
+      },
+      "oily": {
+        "recommended": 257,
+        "not_recommended": 57,
+        "total": 314
+      },
+      "sensitive": {
+        "recommended": 178,
+        "not_recommended": 92,
+        "total": 270
+      },
+      "acne": {
+        "recommended": 68,
+        "not_recommended": 51,
+        "total": 119
+      },
+      "wrinkles": {
+        "recommended": 262,
+        "not_recommended": 113,
+        "total": 375
+      },
+      "hyperpigmentation": {
+        "recommended": 7,
+        "not_recommended": 2,
+        "total": 9
+      },
+      "brightening": {
+        "recommended": 101,
+        "not_recommended": 24,
+        "total": 125
+      },
+      "combination": {
+        "recommended": 19,
+        "not_recommended": 3,
+        "total": 22
+      }
+    }
+  },
+  {
+    "product_id": "P7880",
+    "product_name": "Soy Hydrating Gentle Face Cleanser",
+    "brand_name": "fresh",
+    "price": 39.0,
+    "total_reviews": 8736,
+    "total_recommended": 2923,
+    "p_recommended": 0.3345924908424908,
+    "tag_counts": {
+      "dry": {
+        "recommended": 895,
+        "not_recommended": 1862,
+        "total": 2757
+      },
+      "oily": {
+        "recommended": 235,
+        "not_recommended": 609,
+        "total": 844
+      },
+      "sensitive": {
+        "recommended": 685,
+        "not_recommended": 1236,
+        "total": 1921
+      },
+      "acne": {
+        "recommended": 409,
+        "not_recommended": 885,
+        "total": 1294
+      },
+      "wrinkles": {
+        "recommended": 36,
+        "not_recommended": 57,
+        "total": 93
+      },
+      "hyperpigmentation": {
+        "recommended": 3,
+        "not_recommended": 8,
+        "total": 11
+      },
+      "brightening": {
+        "recommended": 68,
+        "not_recommended": 119,
+        "total": 187
+      },
+      "combination": {
+        "recommended": 155,
+        "not_recommended": 377,
+        "total": 532
+      }
+    }
+  },
+  {
+    "product_id": "P218700",
+    "product_name": "100 percent Pure Argan Oil",
+    "brand_name": "Josie Maran",
+    "price": 49.0,
+    "total_reviews": 7763,
+    "total_recommended": 849,
+    "p_recommended": 0.10936493623599124,
+    "tag_counts": {
+      "dry": {
+        "recommended": 250,
+        "not_recommended": 2532,
+        "total": 2782
+      },
+      "oily": {
+        "recommended": 222,
+        "not_recommended": 2295,
+        "total": 2517
+      },
+      "sensitive": {
+        "recommended": 81,
+        "not_recommended": 745,
+        "total": 826
+      },
+      "acne": {
+        "recommended": 120,
+        "not_recommended": 1554,
+        "total": 1674
+      },
+      "wrinkles": {
+        "recommended": 35,
+        "not_recommended": 350,
+        "total": 385
+      },
+      "hyperpigmentation": {
+        "recommended": 4,
+        "not_recommended": 60,
+        "total": 64
+      },
+      "brightening": {
+        "recommended": 104,
+        "not_recommended": 652,
+        "total": 756
+      },
+      "combination": {
+        "recommended": 50,
+        "not_recommended": 568,
+        "total": 618
+      }
+    }
+  },
+  {
+    "product_id": "P248407",
+    "product_name": "Ultra Repair Cream Intense Hydration",
+    "brand_name": "First Aid Beauty",
+    "price": 38.0,
+    "total_reviews": 7547,
+    "total_recommended": 1823,
+    "p_recommended": 0.24155293494103616,
+    "tag_counts": {
+      "dry": {
+        "recommended": 944,
+        "not_recommended": 3014,
+        "total": 3958
+      },
+      "oily": {
+        "recommended": 457,
+        "not_recommended": 1587,
+        "total": 2044
+      },
+      "sensitive": {
+        "recommended": 489,
+        "not_recommended": 1447,
+        "total": 1936
+      },
+      "acne": {
+        "recommended": 258,
+        "not_recommended": 763,
+        "total": 1021
+      },
+      "wrinkles": {
+        "recommended": 33,
+        "not_recommended": 96,
+        "total": 129
+      },
+      "hyperpigmentation": {
+        "recommended": 6,
+        "not_recommended": 8,
+        "total": 14
+      },
+      "brightening": {
+        "recommended": 52,
+        "not_recommended": 114,
+        "total": 166
+      },
+      "combination": {
+        "recommended": 123,
+        "not_recommended": 349,
+        "total": 472
+      }
+    }
+  },
+  {
+    "product_id": "P269122",
+    "product_name": "Alpha Beta Extra Strength Daily Peel Pads",
+    "brand_name": "Dr. Dennis Gross Skincare",
+    "price": 92.0,
+    "total_reviews": 7414,
+    "total_recommended": 5492,
+    "p_recommended": 0.7407607229565687,
+    "tag_counts": {
+      "dry": {
+        "recommended": 614,
+        "not_recommended": 338,
+        "total": 952
+      },
+      "oily": {
+        "recommended": 224,
+        "not_recommended": 143,
+        "total": 367
+      },
+      "sensitive": {
+        "recommended": 896,
+        "not_recommended": 333,
+        "total": 1229
+      },
+      "acne": {
+        "recommended": 1055,
+        "not_recommended": 690,
+        "total": 1745
+      },
+      "wrinkles": {
+        "recommended": 426,
+        "not_recommended": 198,
+        "total": 624
+      },
+      "hyperpigmentation": {
+        "recommended": 282,
+        "not_recommended": 128,
+        "total": 410
+      },
+      "brightening": {
+        "recommended": 646,
+        "not_recommended": 310,
+        "total": 956
+      },
+      "combination": {
+        "recommended": 102,
+        "not_recommended": 72,
+        "total": 174
+      }
+    }
+  },
+  {
+    "product_id": "P394639",
+    "product_name": "The True Cream Aqua Bomb",
+    "brand_name": "belif",
+    "price": 38.0,
+    "total_reviews": 7294,
+    "total_recommended": 5133,
+    "p_recommended": 0.7037290924047161,
+    "tag_counts": {
+      "dry": {
+        "recommended": 1387,
+        "not_recommended": 739,
+        "total": 2126
+      },
+      "oily": {
+        "recommended": 1561,
+        "not_recommended": 812,
+        "total": 2373
+      },
+      "sensitive": {
+        "recommended": 542,
+        "not_recommended": 283,
+        "total": 825
+      },
+      "acne": {
+        "recommended": 429,
+        "not_recommended": 318,
+        "total": 747
+      },
+      "wrinkles": {
+        "recommended": 105,
+        "not_recommended": 60,
+        "total": 165
+      },
+      "hyperpigmentation": {
+        "recommended": 6,
+        "not_recommended": 3,
+        "total": 9
+      },
+      "brightening": {
+        "recommended": 320,
+        "not_recommended": 72,
+        "total": 392
+      },
+      "combination": {
+        "recommended": 456,
+        "not_recommended": 299,
+        "total": 755
+      }
+    }
+  },
+  {
+    "product_id": "P417238",
+    "product_name": "Green Clean Makeup Removing Cleansing Balm",
+    "brand_name": "Farmacy",
+    "price": 36.0,
+    "total_reviews": 6169,
+    "total_recommended": 5217,
+    "p_recommended": 0.8456800129680662,
+    "tag_counts": {
+      "dry": {
+        "recommended": 776,
+        "not_recommended": 131,
+        "total": 907
+      },
+      "oily": {
+        "recommended": 658,
+        "not_recommended": 117,
+        "total": 775
+      },
+      "sensitive": {
+        "recommended": 680,
+        "not_recommended": 133,
+        "total": 813
+      },
+      "acne": {
+        "recommended": 356,
+        "not_recommended": 112,
+        "total": 468
+      },
+      "wrinkles": {
+        "recommended": 110,
+        "not_recommended": 34,
+        "total": 144
+      },
+      "hyperpigmentation": {
+        "recommended": 4,
+        "not_recommended": 0,
+        "total": 4
+      },
+      "brightening": {
+        "recommended": 70,
+        "not_recommended": 7,
+        "total": 77
+      },
+      "combination": {
+        "recommended": 100,
+        "not_recommended": 15,
+        "total": 115
+      }
+    }
+  },
+  {
+    "product_id": "P427421",
+    "product_name": "Protini Polypeptide Firming Refillable Moisturizer",
+    "brand_name": "Drunk Elephant",
+    "price": 68.0,
+    "total_reviews": 6063,
+    "total_recommended": 4416,
+    "p_recommended": 0.7283523008411678,
+    "tag_counts": {
+      "dry": {
+        "recommended": 1107,
+        "not_recommended": 456,
+        "total": 1563
+      },
+      "oily": {
+        "recommended": 1085,
+        "not_recommended": 267,
+        "total": 1352
+      },
+      "sensitive": {
+        "recommended": 627,
+        "not_recommended": 240,
+        "total": 867
+      },
+      "acne": {
+        "recommended": 679,
+        "not_recommended": 364,
+        "total": 1043
+      },
+      "wrinkles": {
+        "recommended": 574,
+        "not_recommended": 173,
+        "total": 747
+      },
+      "hyperpigmentation": {
+        "recommended": 44,
+        "not_recommended": 9,
+        "total": 53
+      },
+      "brightening": {
+        "recommended": 325,
+        "not_recommended": 32,
+        "total": 357
+      },
+      "combination": {
+        "recommended": 367,
+        "not_recommended": 93,
+        "total": 460
+      }
+    }
+  },
+  {
+    "product_id": "P411387",
+    "product_name": "Superfood Antioxidant Cleanser",
+    "brand_name": "Youth To The People",
+    "price": 39.0,
+    "total_reviews": 5864,
+    "total_recommended": 4544,
+    "p_recommended": 0.7748976807639836,
+    "tag_counts": {
+      "dry": {
+        "recommended": 1724,
+        "not_recommended": 518,
+        "total": 2242
+      },
+      "oily": {
+        "recommended": 587,
+        "not_recommended": 205,
+        "total": 792
+      },
+      "sensitive": {
+        "recommended": 822,
+        "not_recommended": 225,
+        "total": 1047
+      },
+      "acne": {
+        "recommended": 865,
+        "not_recommended": 282,
+        "total": 1147
+      },
+      "wrinkles": {
+        "recommended": 266,
+        "not_recommended": 107,
+        "total": 373
+      },
+      "hyperpigmentation": {
+        "recommended": 35,
+        "not_recommended": 6,
+        "total": 41
+      },
+      "brightening": {
+        "recommended": 198,
+        "not_recommended": 29,
+        "total": 227
+      },
+      "combination": {
+        "recommended": 309,
+        "not_recommended": 108,
+        "total": 417
+      }
+    }
+  },
+  {
+    "product_id": "P441644",
+    "product_name": "Mini Superfood Antioxidant Cleanser",
+    "brand_name": "Youth To The People",
+    "price": 14.0,
+    "total_reviews": 5854,
+    "total_recommended": 4538,
+    "p_recommended": 0.7751964468739323,
+    "tag_counts": {
+      "dry": {
+        "recommended": 1723,
+        "not_recommended": 516,
+        "total": 2239
+      },
+      "oily": {
+        "recommended": 587,
+        "not_recommended": 205,
+        "total": 792
+      },
+      "sensitive": {
+        "recommended": 822,
+        "not_recommended": 224,
+        "total": 1046
+      },
+      "acne": {
+        "recommended": 865,
+        "not_recommended": 281,
+        "total": 1146
+      },
+      "wrinkles": {
+        "recommended": 265,
+        "not_recommended": 107,
+        "total": 372
+      },
+      "hyperpigmentation": {
+        "recommended": 35,
+        "not_recommended": 6,
+        "total": 41
+      },
+      "brightening": {
+        "recommended": 198,
+        "not_recommended": 29,
+        "total": 227
+      },
+      "combination": {
+        "recommended": 309,
+        "not_recommended": 108,
+        "total": 417
+      }
+    }
+  }
+]
