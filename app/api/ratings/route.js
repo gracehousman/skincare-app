@@ -1,8 +1,8 @@
 import { readFileSync } from 'fs'
 import { join } from 'path'
 
-const products = JSON.parse(readFileSync(join(process.cwd(), 'public/products.json')))
-const reviews = JSON.parse(readFileSync(join(process.cwd(), 'public/reviews_tagged.json')))
+const products = JSON.parse(readFileSync(join(process.cwd(), 'data/products.json'), 'utf8'))
+const reviews = JSON.parse(readFileSync(join(process.cwd(), 'data/reviews_tagged.json'), 'utf8'))
 
 function computeBayes(productReviews, userTags) {
   const total = productReviews.length

@@ -145,7 +145,7 @@ function ProductCard({ product: r, rank }) {
         </div>
         <div className="text-right shrink-0">
           <p className="text-amber-700 text-xl font-medium">{(r.bayes_p * 100).toFixed(1)}%</p>
-          <p className="text-stone-400 text-xs">Bayes match</p>
+          <p className="text-stone-400 text-xs">Bayes Probability</p>
         </div>
       </div>
 
@@ -170,7 +170,7 @@ function ProductCard({ product: r, rank }) {
 
           <div className="mt-4 grid grid-cols-2 gap-3">
             <div className="bg-stone-50 rounded-lg p-3">
-              <p className="text-xs text-stone-400 uppercase tracking-wider mb-1">Bayes Estimate</p>
+              <p className="text-xs text-stone-400 uppercase tracking-wider mb-1">Bayes</p>
               <p className="text-amber-700 text-lg font-medium">{(r.bayes_p * 100).toFixed(1)}%</p>
             </div>
             <div className="bg-stone-50 rounded-lg p-3">
@@ -213,6 +213,7 @@ export default function Home() {
   const [selectedTags, setSelectedTags] = useState([])
   const [results, setResults] = useState(null)
   const [loading, setLoading] = useState(false)
+  const [error, setError] = useState(null)
 
   const toggleTag = (id) => {
     setSelectedTags(prev =>
@@ -222,14 +223,22 @@ export default function Home() {
 
   const fetchRatings = async () => {
     setLoading(true)
-    const res = await fetch('/api/ratings', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ userTags: selectedTags })
-    })
-    const data = await res.json()
-    setResults(data)
-    setLoading(false)
+    setError(null)
+    try {
+      const res = await fetch('/api/ratings', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ userTags: selectedTags })
+      })
+      if (!res.ok) throw new Error('Failed to fetch recommendations')
+      const data = await res.json()
+      setResults(data)
+    } catch {
+      setError('Something went wrong. Please try again.')
+      setResults(null)
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
@@ -268,8 +277,12 @@ export default function Home() {
           disabled={selectedTags.length === 0 || loading}
           className="mt-6 w-full py-3 rounded-xl bg-amber-700 text-white text-sm tracking-wide disabled:opacity-30 hover:bg-amber-800 transition-all"
         >
-          {loading ? 'Computing...' : 'Get The Probability That You Like Each Product →'}
+          {loading ? 'Computing...' : 'Get The Probability That You Will Like Each Product →'}
         </button>
+
+        {error && (
+          <p className="mt-4 text-sm text-red-600 text-center">{error}</p>
+        )}
       </div>
 
       {/* results */}
