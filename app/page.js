@@ -247,7 +247,7 @@ export default function Home() {
       {/* header */}
       <div className="text-center mb-10">
         <p className="text-xs text-amber-700 tracking-widest uppercase mb-3">CS109 Challenge Project</p>
-        <h1 className="text-4xl font-serif text-stone-800 mb-2">Skincare Product Recommender</h1>
+        <h1 className="text-4xl font-serif text-stone-800 mb-2">SkinPredict</h1>
         <p className="text-stone-400 text-sm max-w-sm mx-auto leading-relaxed">
           Bayes + Beta, fit from Sephora reviews.
         </p>

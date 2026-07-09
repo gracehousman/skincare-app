@@ -12,7 +12,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "Skincare Product Recommender",
+  title: "SkinPredict",
   description: "Bayes + Beta product recommendations from Sephora reviews",
 };
 

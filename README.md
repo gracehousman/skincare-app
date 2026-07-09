@@ -1,6 +1,6 @@
-# Skincare Recommendation Engine
+# SkinPredict
 
-A data-driven skincare recommendation system that estimates the probability that a user will like a skincare product based on their skincare profile, rather than relying on generic review scores.
+SkinPredict is a data-driven skincare recommendation system that estimates the probability that a user will like a skincare product based on their skincare profile, rather than relying on generic review scores.
 
 Built as the final project for **CS109: Introduction to Probability for Computer Scientists**.
 
@@ -16,7 +16,7 @@ The goal is to help users purchase products that better match their skin, reduci
 
 ## Demo
 
-**Live application:** [skincare-app-kappa.vercel.app](https://skincare-app-kappa.vercel.app/)
+**Live application:** [skinpredict-kappa.vercel.app](https://skinpredict-kappa.vercel.app/)
 
 Select skin type and concern tags, then view products ranked by personalized recommendation probability. Click any product to expand its Beta distribution and compare it against the Naive Bayes estimate.
 
@@ -146,8 +146,8 @@ This project was developed as a final project for Stanford CS109 and is intended
 **Prerequisites:** [Node.js](https://nodejs.org/) 20.9+, [npm](https://www.npmjs.com/), and optionally [GitHub CLI](https://cli.github.com/) for git authentication.
 
 ```bash
-git clone https://github.com/gracehousman/skincare-app.git
-cd skincare-app
+git clone https://github.com/gracehousman/skinpredict.git
+cd skinpredict
 nvm use          # optional — pins Node 20 via .nvmrc
 npm install
 npm run dev
@@ -187,7 +187,7 @@ gh auth setup-git
 ### Deploy on Vercel
 
 1. Push this repo to GitHub.
-2. Import `gracehousman/skincare-app` at [vercel.com/new](https://vercel.com/new).
+2. Import `gracehousman/skinpredict` at [vercel.com/new](https://vercel.com/new).
 3. Vercel auto-detects Next.js — no extra environment variables needed.
 
 Or with the Vercel CLI:
