@@ -22,7 +22,7 @@ Select skin type and concern tags, then view products ranked by personalized rec
 
 **[Sephora Products and Skincare Reviews](https://www.kaggle.com/datasets/nadyinky/sephora-products-and-skincare-reviews)** (Kaggle)
 
-The source dataset contains 8,000+ Sephora skincare products, product metadata, user review text, recommendation labels, and thousands of customer reviews.
+The source dataset contains 8,000+ Sephora skincare products, metadata, user review text, and recommendation labels.
 
 For this project, the analysis focuses on the **10 products with the largest number of reviews** as an initial proof of concept. Reviews are preprocessed offline with keyword matching and stored as tagged JSON (`data/reviews_tagged.json`) for use by the app.
 
