@@ -1,4 +1,5 @@
 import { Geist, Geist_Mono } from "next/font/google";
+import Link from "next/link";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -13,7 +14,7 @@ const geistMono = Geist_Mono({
 
 export const metadata = {
   title: "SkinPredict",
-  description: "Bayes + Beta product recommendations from Sephora reviews",
+  description: "Bayes + Beta product recommendations using Sephora reviews",
 };
 
 export default function RootLayout({ children }) {
@@ -22,7 +23,19 @@ export default function RootLayout({ children }) {
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        <div className="min-h-screen bg-stone-50">
+          <header className="border-b border-stone-200 bg-white/90 backdrop-blur">
+            <nav className="mx-auto flex max-w-5xl items-center gap-6 px-4 py-4 text-sm text-stone-600">
+              <Link href="/" className="font-medium hover:text-amber-700 transition-colors">
+                Home
+              </Link>
+              <Link href="/about" className="font-medium hover:text-amber-700 transition-colors">
+                About
+              </Link>
+            </nav>
+          </header>
+          {children}
+        </div>
       </body>
     </html>
   );

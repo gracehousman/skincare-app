@@ -187,7 +187,7 @@ function ProductCard({ product: r, rank }) {
               </p>
               <p className="text-xs text-amber-700 mb-2">
                 {r.bayes_p > betaMean
-                  ? `People with your exact skin profile like this product less than you'd expect from your individual skin traits alone.`
+                  ? ` with your exact skin profile like this product less than you'd expect from your individual skin traits alone.`
                   : `People with your exact skin profile like this product more than you'd expect from your individual skin traits alone.`
                 }
               </p>
@@ -246,10 +246,10 @@ export default function Home() {
 
       {/* header */}
       <div className="text-center mb-10">
-        <p className="text-xs text-amber-700 tracking-widest uppercase mb-3">CS109 Challenge Project</p>
+        <p className="text-xs text-amber-700 tracking-widest uppercase mb-3">Probability-Based Product Recommendations</p>
         <h1 className="text-4xl font-serif text-stone-800 mb-2">SkinPredict</h1>
         <p className="text-stone-400 text-sm max-w-sm mx-auto leading-relaxed">
-          Bayes + Beta, fit from Sephora reviews.
+          Bayes + Beta probability models, fit to Sephora reviews for the top 10 products.
         </p>
       </div>
 
@@ -277,7 +277,7 @@ export default function Home() {
           disabled={selectedTags.length === 0 || loading}
           className="mt-6 w-full py-3 rounded-xl bg-amber-700 text-white text-sm tracking-wide disabled:opacity-30 hover:bg-amber-800 transition-all"
         >
-          {loading ? 'Computing...' : 'Get The Probability That You Will Like Each Product →'}
+          {loading ? 'Computing...' : 'Get Your Best Products →'}
         </button>
 
         {error && (

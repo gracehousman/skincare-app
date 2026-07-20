@@ -1,8 +1,6 @@
 # SkinPredict
 
-SkinPredict is a data-driven skincare recommendation system that estimates the probability that a user will like a skincare product based on their skincare profile, rather than relying on generic review scores.
-
-Built as the final project for **CS109: Introduction to Probability for Computer Scientists**.
+SkinPredict is a data-driven skincare recommendation system that estimates the probability that a user will like a skincare product based on their skincare profile, rather than relying on generic review scores. It ranks products using a Naive Bayes estimate of the probability that a user will recommend a product given their skincare profile. It also visualizes the corresponding Beta posterior based on reviewers with matching profiles.
 
 ## Motivation
 
@@ -16,7 +14,7 @@ The goal is to help users purchase products that better match their skin, reduci
 
 ## Demo
 
-**Live application:** [skinpredict-kappa.vercel.app](https://skinpredict-kappa.vercel.app/)
+**Live application:** [skinpredict.vercel.app/](https://skinpredict.vercel.app/)
 
 Select skin type and concern tags, then view products ranked by personalized recommendation probability. Click any product to expand its Beta distribution and compare it against the Naive Bayes estimate.
 
@@ -41,7 +39,7 @@ Each review in the dataset is tagged using keyword matching so that reviews ment
 
 ## Method 1: Beta Distribution
 
-The first model uses a Bayesian Beta distribution to estimate the probability that someone with an **identical** skincare profile recommends a product.
+The first model uses a Beta distribution to estimate the recommendation probability among reviewers whose skincare profiles match the user's selected tags.
 
 For each product:
 
@@ -53,33 +51,56 @@ The posterior is **Beta(α, β)** where:
 - α = successes + 1
 - β = failures + 1
 
-The application displays the Beta distribution (canvas plot), posterior mean, and distribution width. A narrow distribution indicates many matching reviews; a wide distribution indicates sparse evidence.
+The application displays the Beta distribution (canvas plot), posterior mean, and distribution width. A narrow distribution indicates that the recommendation probability is estimated with high confidence, while a wide distribution shows greater uncertainty. This provides users with more information than a single probability estimate by conveying both the recommendation probability and the confidence in that estimate.
 
 ### Limitation of the Beta model
 
-As users add more profile tags, the number of matching reviews decreases dramatically. For uncommon combinations of skin characteristics, there may be very few—or even zero—matching reviews. To overcome this data sparsity problem, a second probabilistic model was developed.
+As users add more profile tags, the number of matching reviews decreases dramatically. For uncommon combinations of skin characteristics, there may be very few matching reviews, making the distribution unreliable.
 
 ## Method 2: Naive Bayes Inference
 
-The recommendation probability is computed using Bayes' Rule. The desired quantity is **P(Like | Tags)**:
+The second recommendation probability is computed using a binary Naive Bayes classifier. The goal is to estimate:
 
-```
-P(Like | Tags) = P(Tags | Like) · P(Like) / P(Tags)
-```
+**P(Like | Tags)**
 
-Assuming conditional independence of tags:
+Using Bayes' Rule,
 
-```
-P(Like | Tags) ∝ P(Like) · ∏ᵢ P(Tᵢ | Like) / ∏ᵢ P(Tᵢ)
-```
+
+**P(Like | Tags) = (P(Tags | Like) · P(Like)) / P(Tags)**
+
+where
+
+- **Like** denotes that a reviewer recommends the product.
+- **Tags** denotes the user's selected skincare profile.
+
+Naive Bayes assumes that tags are conditionally independent given whether a reviewer recommends the product:
+
+**P(Tags | Like) = ∏ᵢ P(Tᵢ | Like)**
+
+**P(Tags | Not Like) = ∏ᵢ P(Tᵢ | Not Like)**
 
 For every product, the model computes:
 
-- **P(Like)** — fraction of reviewers recommending the product
-- **P(Tag | Like)** — fraction of recommending reviewers whose review contains a given tag
-- **P(Tag)** — fraction of all reviews containing the tag
+- **P(Like)** — probability of reviewers recommending the product
+- **P(Not Like)** — probability of reviewers not recommending the product
+- **P(Tag | Like)** — probability that a recommending review contains a given tag
+- **P(Tag | Not Like)** — probability that a non-recommending review contains a given tag
 
-Unlike the Beta model, Naive Bayes uses all reviews, making it more robust when exact profile matches are rare. Products are **ranked by the Bayes estimate**.
+The denominator is computed using the Law of Total Probability:
+
+**P(Tags) = P(Tags | Like) · P(Like) + P(Tags | Not Like) · P(Not Like)**
+
+Substituting the Naive Bayes assumption gives
+
+**P(Tags) = P(Like) · ∏ᵢ P(Tᵢ | Like) + P(Not Like) · ∏ᵢ P(Tᵢ | Not Like)**
+
+Laplace smoothing is applied when estimating conditional probabilities to prevent unseen tags from assigning zero probability to a product.
+
+Unlike the Beta model, Naive Bayes uses all reviews, making it more accurate when exact profile matches are rare. Products are **ranked by the Bayes estimate**.
+
+### Limitation of the Bayes model
+
+The model assumes that tags are conditionally independent given whether a reviewer recommends the product. In practice, skincare traits are often correlated, but these interactions are not explicitly modeled.
 
 ## Comparing the Models
 
@@ -88,35 +109,33 @@ Both models estimate the same probability from different perspectives.
 | | Beta distribution | Naive Bayes |
 |---|-------------------|-------------|
 | **Advantages** | Uses only reviewers with an identical profile; no independence assumptions; uncertainty visualization | Uses every available review; stable for rare profile combinations |
-| **Limitations** | Requires sufficient matching reviews; poor on sparse data | Assumes tags are conditionally independent; cannot represent interactions between characteristics |
+| **Limitations** | Requires sufficient matching reviews; performance degrades when matching reviews are scarce | Assumes conditional independence between tags given the recommendation outcome; cannot represent interactions between characteristics |
 
 ## Divergence Analysis
 
 The application compares the Beta posterior mean with the Naive Bayes estimate. If they differ by more than **5%**, the user receives an explanation, for example:
 
-- People with your exact profile liked this product more or less than expected from individual traits alone.
-- The Beta estimate is based on sparse data (< 20 exact matches), so Bayes is more reliable.
-- The Beta estimate has sufficient data (≥ 20 exact matches) and may better represent users with your profile.
+- People with your exact skin profile like this product less than you'd expect from your individual skin traits alone
+- People with your exact skin profile like this product more than you'd expect from your individual skin traits alone
+- Only __ exact matches for your profile — the Beta is working off sparse data, so the Bayes estimate is more reliable here.
+- With __ exact matches for your profile, the Beta has enough data to be a reliable estimator — it is more reliable than the Bayes here.
 
 ## Results
 
-Across most products, the Beta mean and Bayes estimate were remarkably similar, suggesting that the conditional independence assumption has relatively little effect in practice.
+Across most products, the Beta posterior mean and Naive Bayes posterior probability were similar, suggesting that the conditional independence assumption has relatively little effect on the recommendation estimates for the products analyzed.
 
-Rankings also change meaningfully for different skincare profiles, demonstrating that recommendations are personalized rather than simply reflecting overall product popularity. For example, sensitive-skin users rank **Farmacy Green Clean Makeup Removing Cleansing Balm** highly, while **Josie Maran 100% Pure Argan Oil** ranks much lower for sensitive skin—behavior that aligns with common skincare expectations.
+Rankings also change meaningfully for different skincare profiles, demonstrating that recommendations are personalized rather than simply reflecting overall product popularity. For example, sensitive-skin users had **Farmacy Green Clean Makeup Removing Cleansing Balm** ranked highly and **Josie Maran 100% Pure Argan Oil** ranked much lower, which aligns with expectations.
 
 ## Limitations
 
-Current keyword tagging is relatively simple. For example, a review stating *"This product made my skin sensitive"* would still be tagged as a sensitive-skin review, even though the reviewer may not have naturally had sensitive skin.
+Current keyword tagging is relatively simple. For example, a review stating *"This product made my skin sensitive"* would still be tagged as a review from someone with sensitive skin.
 
-Future improvements could include NLP-based review classification, context-aware tagging, negation detection, named entity recognition, and transformer-based text embeddings.
+The current proof of concept analyzes only the ten most-reviewed products in the dataset. Results should not be interpreted as representative of the full Sephora product catalog.
 
 ## Future Work
 
 - Expand to all Sephora products
-- Improve review tagging using modern NLP
-- Learn tag relationships instead of assuming independence
-- Incorporate star ratings and review sentiment
-- Add collaborative filtering
+- Improve review tagging
 - Personalize recommendations using user feedback over time
 
 ## Tech Stack
@@ -124,20 +143,10 @@ Future improvements could include NLP-based review classification, context-aware
 | Layer | Technologies |
 |-------|--------------|
 | **Frontend** | React, Next.js, Tailwind CSS |
-| **Backend** | Next.js API route (`/api/ratings`) — Bayes and Beta scoring in JavaScript |
+| **Backend** | Next.js API route (`/api/ratings`) — Naive Bayes inference and Beta posterior computation in JavaScript |
 | **Visualization** | Custom Canvas Beta distribution plot |
 | **Data** | Pre-tagged Sephora review JSON bundled at build time |
 | **Deployment** | Vercel |
-
-## AI Assistance
-
-Claude Sonnet 4.6 was used to build portions of the frontend, implement Beta distribution graphing, and assist with dataset integration and connecting the UI to the scoring API.
-
-The statistical modeling, probabilistic analysis, project design, mathematical derivations, and interpretation of results were completed as part of the CS109 project.
-
-## License
-
-This project was developed as a final project for Stanford CS109 and is intended for educational purposes.
 
 ---
 

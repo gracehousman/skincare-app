@@ -8,34 +8,51 @@ function computeBayes(productReviews, userTags) {
   const total = productReviews.length
   if (total === 0) return 0
 
-  let num_rec = 0
+  // Count recommendations
+  let numLike = 0
   for (const review of productReviews) {
-    if (review.is_recommended === 1) num_rec++
+    if (review.is_recommended === 1) numLike++
   }
-  const p_rec = num_rec / total
 
-  let p_tags_given_rec = 1
-  let p_tags = 1
+  const numNotLike = total - numLike
+
+  // Avoid degenerate cases
+  if (numLike === 0) return 0
+  if (numNotLike === 0) return 1
+
+  const pLike = numLike / total
+  const pNotLike = numNotLike / total
+
+  let likeScore = pLike
+  let notLikeScore = pNotLike
 
   for (const tag of userTags) {
-    let count_tag = 0
-    let count_tag_and_rec = 0
+    let tagLike = 0
+    let tagNotLike = 0
 
     for (const review of productReviews) {
-      const hasTag = review.tags.includes(tag)
-      if (hasTag) {
-        count_tag++
-        if (review.is_recommended === 1) count_tag_and_rec++
+      if (!review.tags.includes(tag)) continue
+
+      if (review.is_recommended === 1) {
+        tagLike++
+      } else {
+        tagNotLike++
       }
     }
 
-    if (count_tag === 0 || num_rec === 0) return 0
+    // Laplace smoothing
+    const pTagGivenLike = (tagLike + 1) / (numLike + 2)
+    const pTagGivenNotLike = (tagNotLike + 1) / (numNotLike + 2)
 
-    p_tags_given_rec *= count_tag_and_rec / num_rec
-    p_tags           *= count_tag / total
+    likeScore *= pTagGivenLike
+    notLikeScore *= pTagGivenNotLike
   }
 
-  return Math.min(1, Math.max(0, (p_tags_given_rec * p_rec) / p_tags))
+  // Normalize to obtain P(Like | Tags)
+  const totalScore = likeScore + notLikeScore
+  if (totalScore === 0) return 0
+
+  return likeScore / totalScore
 }
 
 function computeBeta(productReviews, userTags) {
