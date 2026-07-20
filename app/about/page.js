@@ -1,6 +1,6 @@
 export default function AboutPage() {
   return (
-    <main className="mx-auto max-w-3xl px-4 py-12 text-stone-700 space-y-10">
+    <main className="mx-auto max-w-3xl px-4 py-12 text-stone-700 space-y-8">
       <div className="space-y-4">
         <p className="text-4xl tracking-widest uppercase text-amber-700">About SkinPredict</p>
         <h1 className="text-2xl font-serif text-stone-800">Personalized skincare recommendations</h1>
@@ -35,7 +35,7 @@ export default function AboutPage() {
         <div className="space-y-3 leading-relaxed">
           <p>
             Users build a skincare profile by selecting any combination of tags:
-            Skin type - Normal, Oily, Dry, Combination, Sensitive; Skin concern - Acne, Anti-aging, Dark spots, Brightening.
+            skin type - normal, oily, dry, combination, sensitive; skin concern - acne, anti-aging, dark spots, brightening.
           </p>
           <p>
             Each review in the dataset is tagged using keyword matching so that reviews mentioning these characteristics can be compared against
