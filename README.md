@@ -22,20 +22,26 @@ Select skin type and concern tags, then view products ranked by personalized rec
 
 **[Sephora Products and Skincare Reviews](https://www.kaggle.com/datasets/nadyinky/sephora-products-and-skincare-reviews)** (Kaggle)
 
-The source dataset contains 8,000+ Sephora skincare products, metadata, user review text, and recommendation labels.
+The source dataset contains metadata for 8,494 Sephora products across all categories, of which 2,420 are skincare, plus 1,094,411 reviews with user review text and recommendation labels.
 
-For this project, the analysis focuses on the **10 products with the largest number of reviews** as an initial proof of concept. Reviews are preprocessed offline with keyword matching and stored as tagged JSON (`data/reviews_tagged.json`) for use by the app.
+This project scores the **2,114 skincare products with at least 10 usable reviews**. Reviews are aggregated offline by `scripts/build_data.py` into per-product tag counts (`data/products.json`, `data/tag_stats.json`).
+
+### Data preparation
+
+**Missing recommendation labels are dropped.** The `is_recommended` field did not exist before mid-2017, but because the missingness is driven by review date, dropping these rows is unbiased and requires no reweighting. 84.7% of reviews survive, and no product loses all of its reviews.
+
+**Skin type comes from structured data, concerns from keywords.** Each review carries a self-reported `skin_type` field, which is far more reliable than inferring skin type from review text. Concerns have no structured equivalent and remain keyword-matched over review text.
 
 ## User Profile
 
-Users build a skincare profile by selecting any combination of tags:
+Users build a skincare profile from these tags:
 
-| Category | Options |
-|----------|---------|
-| **Skin type** | Dry, Oily, Combination, Sensitive |
-| **Skin concerns** | Acne, Anti-Aging, Dark Spots, Brightening |
+| Category | Options | Selection |
+|----------|---------|-----------|
+| **Skin type** | Dry, Oily, Combination | Choose one |
+| **Skin concerns** | Sensitive, Acne, Anti-Aging, Dark Spots, Brightening | Choose any number |
 
-Each review in the dataset is tagged using keyword matching so that reviews mentioning these characteristics can be compared against a user's profile.
+Skin type is single-select because it is read from the reviewer's `skin_type` field, which holds one value. No review can be both dry and oily, so allowing both would leave the Beta model with zero matching reviews every time.
 
 ## Method 1: Beta Distribution
 
@@ -122,20 +128,20 @@ The application compares the Beta posterior mean with the Naive Bayes estimate. 
 
 ## Results
 
-Across most products, the Beta posterior mean and Naive Bayes posterior probability were similar, suggesting that the conditional independence assumption has relatively little effect on the recommendation estimates for the products analyzed.
-
-Rankings also change meaningfully for different skincare profiles, demonstrating that recommendations are personalized rather than simply reflecting overall product popularity. For example, sensitive-skin users had **Farmacy Green Clean Makeup Removing Cleansing Balm** ranked highly and **Josie Maran 100% Pure Argan Oil** ranked much lower, which aligns with expectations.
+Rankings change substantially across profiles, indicating that recommendations are personalized rather than reflecting overall popularity. Comparing five single-tag profiles, the top-ranked products match intuition (e.g. an overnight hydrating mask for dry skin).
 
 ## Limitations
 
-Current keyword tagging is relatively simple. For example, a review stating *"This product made my skin sensitive"* would still be tagged as a review from someone with sensitive skin.
+Keyword tagging remains simple for the concern tags. A review stating *"This product made my skin sensitive"* is still tagged as coming from someone with sensitive skin.
 
-The current proof of concept analyzes only the ten most-reviewed products in the dataset. Results should not be interpreted as representative of the full Sephora product catalog.
+Dropping reviews with a missing `is_recommended` label discards 15.3% of the dataset, and those reviews are concentrated in older products, so long-selling products are estimated from a smaller and more recent sample than their total review count suggests.
+
+Naive Bayes assumes tags are conditionally independent given the recommendation outcome. Skincare traits are correlated in the real world, which is not currently modeled.
 
 ## Future Work
 
-- Expand to all Sephora products
-- Improve review tagging
+- Improve tagging beyond keyword matching
+- Model interactions between skin traits rather than assuming conditional independence
 - Personalize recommendations using user feedback over time
 
 ## Tech Stack
@@ -145,7 +151,7 @@ The current proof of concept analyzes only the ten most-reviewed products in the
 | **Frontend** | React, Next.js, Tailwind CSS |
 | **Backend** | Next.js API route (`/api/ratings`) — Naive Bayes inference and Beta posterior computation in JavaScript |
 | **Visualization** | Custom Canvas Beta distribution plot |
-| **Data** | Pre-tagged Sephora review JSON bundled at build time |
+| **Data** | Precomputed per-product tag counts (JSON, 1.6 MB) bundled at build time |
 | **Deployment** | Vercel |
 
 ---
@@ -178,11 +184,26 @@ app/
   page.js              # Main UI and Beta curve visualization
   api/ratings/route.js # Bayes + Beta scoring API
 data/
-  products.json        # Product catalog (10 products)
-  reviews_tagged.json  # Tagged Sephora reviews
+  products.json        # Product catalog (2,114 products)
+  tag_stats.json       # Per-product review counts by tag combination
+scripts/
+  build_data.py        # Rebuilds data/ from the raw Kaggle dataset
 ```
 
-Review data is bundled into the `/api/ratings` serverless function via `outputFileTracingIncludes` in `next.config.mjs`. No `.env` file or external API keys are required.
+Data is bundled into the `/api/ratings` serverless function via `outputFileTracingIncludes` in `next.config.mjs`. No `.env` file or external API keys are required.
+
+`tag_stats.json` stores, for each product, the recommended and total review counts for every observed combination of profile tags, keyed by an 8-bit mask over the tag list. Both models read only counts — neither needs review text — so the raw reviews are not shipped. This keeps the bundled data at 1.6 MB instead of roughly 115 MB.
+
+### Regenerating the data
+
+```bash
+pip install kaggle
+kaggle datasets download nadyinky/sephora-products-and-skincare-reviews
+unzip sephora-products-and-skincare-reviews.zip -d raw/
+python3 scripts/build_data.py --raw raw/ --out data/ --min-reviews 10
+```
+
+Requires Python 3 (standard library only). `--min-reviews` sets how many usable reviews a product needs to be scored; lowering it to 1 yields 2,351 products, raising it to 50 yields 1,597.
 
 ### Git authentication
 

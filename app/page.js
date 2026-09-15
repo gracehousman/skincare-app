@@ -1,6 +1,9 @@
 'use client'
 import { useState, useEffect, useRef } from 'react'
 
+// How many products to reveal at a time in the results list.
+const PAGE_SIZE = 10
+
 const SKIN_KEYWORDS = [
   { id: 'dry',               label: 'Dry Skin' },
   { id: 'oily',              label: 'Oily Skin' },
@@ -11,6 +14,12 @@ const SKIN_KEYWORDS = [
   { id: 'hyperpigmentation', label: 'Dark Spots' },
   { id: 'brightening',       label: 'Brightening' },
 ]
+
+// Mutually exclusive: these come from the reviewer's self-reported skin_type
+// field, which holds a single value, so no review can carry two of them. Letting
+// a user pick two would leave the Beta with zero exact matches every time.
+// Sensitive Skin is keyword-derived and co-occurs freely, so it is not in here.
+const EXCLUSIVE_TAGS = ['dry', 'oily', 'combination']
 
 function logGamma(z) {
   const c = [76.18009172947146, -86.50532032941677, 24.01409824083091,
@@ -150,7 +159,7 @@ function ProductCard({ product: r, rank }) {
       </div>
 
       {/* summary stats */}
-      <div className="flex gap-4 mt-3 text-xs text-stone-400">
+      <div className="flex flex-wrap gap-x-4 gap-y-1 mt-3 text-xs text-stone-400">
         <span>Beta({r.alpha}, {r.beta})</span>
         <span>{r.n} exact matches</span>
         <span>{r.k} recommended</span>
@@ -187,7 +196,7 @@ function ProductCard({ product: r, rank }) {
               </p>
               <p className="text-xs text-amber-700 mb-2">
                 {r.bayes_p > betaMean
-                  ? ` with your exact skin profile like this product less than you'd expect from your individual skin traits alone.`
+                  ? `People with your exact skin profile like this product less than you'd expect from your individual skin traits alone.`
                   : `People with your exact skin profile like this product more than you'd expect from your individual skin traits alone.`
                 }
               </p>
@@ -212,13 +221,19 @@ function ProductCard({ product: r, rank }) {
 export default function Home() {
   const [selectedTags, setSelectedTags] = useState([])
   const [results, setResults] = useState(null)
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
 
   const toggleTag = (id) => {
-    setSelectedTags(prev =>
-      prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]
-    )
+    setSelectedTags(prev => {
+      if (prev.includes(id)) return prev.filter(x => x !== id)
+      if (EXCLUSIVE_TAGS.includes(id)) {
+        // Selecting a skin type replaces whichever one was already chosen.
+        return [...prev.filter(x => !EXCLUSIVE_TAGS.includes(x)), id]
+      }
+      return [...prev, id]
+    })
   }
 
   const fetchRatings = async () => {
@@ -233,6 +248,7 @@ export default function Home() {
       if (!res.ok) throw new Error('Failed to fetch recommendations')
       const data = await res.json()
       setResults(data)
+      setVisibleCount(PAGE_SIZE)
     } catch {
       setError('Something went wrong. Please try again.')
       setResults(null)
@@ -249,13 +265,14 @@ export default function Home() {
         <p className="text-xs text-amber-700 tracking-widest uppercase mb-3">Probability-Based Product Recommendations</p>
         <h1 className="text-4xl font-serif text-stone-800 mb-2">SkinPredict</h1>
         <p className="text-stone-400 text-sm max-w-sm mx-auto leading-relaxed">
-          Bayes + Beta probability models, fit to Sephora reviews for the top 10 products.
+          Bayes + Beta probability models, fit to Sephora product reviews.
         </p>
       </div>
 
       {/* selector */}
       <div className="bg-white rounded-2xl p-8 shadow-sm border border-stone-100 max-w-lg w-full mb-6">
-        <p className="text-xs text-stone-400 tracking-widest uppercase mb-4">Your Skin Profile</p>
+        <p className="text-xs text-stone-400 tracking-widest uppercase mb-1">Your Skin Profile</p>
+        <p className="text-xs text-stone-300 mb-4">Dry, oily and combination are one-of — pick any number of concerns.</p>
         <div className="flex flex-wrap gap-3">
           {SKIN_KEYWORDS.map(kw => (
             <button
@@ -291,9 +308,33 @@ export default function Home() {
           <p className="text-xs text-stone-400 tracking-widest uppercase mb-4">
             Ranked by Bayes · click to expand distribution
           </p>
-          {results.map((r, i) => (
+          {results.slice(0, visibleCount).map((r, i) => (
             <ProductCard key={r.product_id} product={r} rank={i + 1} />
           ))}
+
+          {visibleCount < results.length && (
+            <button
+              onClick={() => setVisibleCount(c => c + PAGE_SIZE)}
+              className="w-full py-3 rounded-xl bg-white text-amber-700 text-sm tracking-wide border border-stone-200 hover:border-amber-300 transition-all"
+            >
+              Show {Math.min(PAGE_SIZE, results.length - visibleCount)} more
+            </button>
+          )}
+
+          <p className="text-stone-300 text-xs mt-4 text-center">
+            Showing {Math.min(visibleCount, results.length)} of {results.length} products
+            {visibleCount > PAGE_SIZE && (
+              <>
+                {' · '}
+                <button
+                  onClick={() => setVisibleCount(PAGE_SIZE)}
+                  className="underline hover:text-amber-700 transition-all"
+                >
+                  collapse
+                </button>
+              </>
+            )}
+          </p>
         </div>
       )}
     </main>

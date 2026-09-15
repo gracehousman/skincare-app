@@ -10,8 +10,9 @@ export default function AboutPage() {
             like a skincare product based on their skincare profile, rather than relying on generic review scores.
           </p>
           <p>
-            It ranks products using a Naive Bayes estimate of the probability that a user will recommend a product given
-            their skincare profile. It also visualizes the corresponding Beta posterior based on reviewers with matching profiles.
+            It ranks 2,114 Sephora skincare products using a Naive Bayes estimate of the probability that a user will
+            recommend a product given their skincare profile. It also visualizes the corresponding Beta posterior based
+            on reviewers with matching profiles.
           </p>
         </div>
       </div>
@@ -34,12 +35,16 @@ export default function AboutPage() {
         <h2 className="text-2xl font-serif text-stone-800">How to use</h2>
         <div className="space-y-3 leading-relaxed">
           <p>
-            Users build a skincare profile by selecting any combination of tags:
-            skin type - normal, oily, dry, combination, sensitive; skin concern - acne, anti-aging, dark spots, brightening.
+            Users build a skincare profile by choosing one skin type - dry, oily or combination - along with any number
+            of concerns: sensitive, acne, anti-aging, dark spots, brightening.
           </p>
           <p>
-            Each review in the dataset is tagged using keyword matching so that reviews mentioning these characteristics can be compared against
-            a user&apos;s profile.
+            Skin type is a single choice because it comes from each reviewer&apos;s self-reported skin type, which holds
+            one value. Concerns are tagged by keyword matching over review text, so a review can carry several at once.
+          </p>
+          <p>
+            Products come back ranked by the Naive Bayes probability. Clicking a product expands its Beta distribution,
+            the two estimates side by side, and how many reviewers matched the profile exactly.
           </p>
         </div>
       </section>
@@ -52,7 +57,18 @@ export default function AboutPage() {
             <strong>P(user likes product | user&apos;s skincare profile)</strong>.
           </p>
           <p>
-            The source dataset contains 8,000+ Sephora skincare products, metadata, user review text, and recommendation labels.
+            The source dataset covers 8,494 Sephora products with metadata, review text and recommendation labels. Of
+            those, 2,420 are skincare products, with 1,094,411 reviews between them. SkinPredict ranks the 2,114 with
+            at least ten usable reviews.
+          </p>
+          <p>
+            Reviews from before mid-2017 predate the &ldquo;would recommend&rdquo; field and are excluded. Counting them
+            as a no would measure how old a product&apos;s reviews are rather than how well it works.
+          </p>
+          <p>
+            Both models only ever need counts, never review text. So the 925,338 usable reviews are tagged and
+            aggregated offline into per-product recommendation counts for every observed combination of profile tags,
+            and the app scores products from those counts at request time.
           </p>
         </div>
       </section>
@@ -72,11 +88,17 @@ export default function AboutPage() {
           </p>
           <p>
             The second recommendation probability is computed using a binary Naive Bayes classifier. The goal is to
-            estimate <strong>P(Like | Tags)</strong>.
+            estimate <strong>P(Like | Tags)</strong>. Laplace smoothing is applied to both the class priors and the
+            per-tag conditionals, so a product whose reviewers all recommended it cannot lock itself to a probability
+            of one.
           </p>
           <p>
             Unlike the Beta model, Naive Bayes uses all reviews, making it more accurate when exact profile matches are rare.
             However, it does assume that the tags are conditionally independent. Products are ranked by the Bayes estimate.
+          </p>
+          <p>
+            When the two estimates diverge by more than five percentage points, the product card explains the gap and
+            says which estimate to trust, based on how many reviewers matched the profile exactly.
           </p>
         </div>
       </section>

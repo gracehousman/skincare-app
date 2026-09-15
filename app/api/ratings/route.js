@@ -2,43 +2,43 @@ import { readFileSync } from 'fs'
 import { join } from 'path'
 
 const products = JSON.parse(readFileSync(join(process.cwd(), 'data/products.json'), 'utf8'))
-const reviews = JSON.parse(readFileSync(join(process.cwd(), 'data/reviews_tagged.json'), 'utf8'))
+const tagStats = JSON.parse(readFileSync(join(process.cwd(), 'data/tag_stats.json'), 'utf8'))
 
-function computeBayes(productReviews, userTags) {
-  const total = productReviews.length
+// Bit position per tag, matching the order written by scripts/build_data.py.
+const TAGS = tagStats.tags
+const TAG_BIT = new Map(TAGS.map((tag, i) => [tag, 1 << i]))
+const STATS = tagStats.products
+
+// Both models read precomputed counts rather than raw reviews: neither ever
+// needs review text, only totals. STATS[product][mask] is [recommended, total]
+// over the reviews carrying every tag in `mask`. Mask 0 is all reviews.
+function counts(buckets, mask) {
+  return buckets[mask] ?? [0, 0]
+}
+
+function computeBayes(buckets, userTags) {
+  const [numLike, total] = counts(buckets, 0)
   if (total === 0) return 0
-
-  // Count recommendations
-  let numLike = 0
-  for (const review of productReviews) {
-    if (review.is_recommended === 1) numLike++
-  }
 
   const numNotLike = total - numLike
 
-  // Avoid degenerate cases
-  if (numLike === 0) return 0
-  if (numNotLike === 0) return 1
-
-  const pLike = numLike / total
-  const pNotLike = numNotLike / total
+  // Laplace smoothing, applied to the class priors for the same reason it is
+  // applied to the conditionals below. Unsmoothed, a product whose reviewers all
+  // recommended it gets pNotLike = 0, which zeroes notLikeScore permanently: no
+  // amount of tag evidence can move it off exactly 1.0, so it outranks every
+  // other product for every possible profile.
+  const pLike = (numLike + 1) / (total + 2)
+  const pNotLike = (numNotLike + 1) / (total + 2)
 
   let likeScore = pLike
   let notLikeScore = pNotLike
 
   for (const tag of userTags) {
-    let tagLike = 0
-    let tagNotLike = 0
+    const bit = TAG_BIT.get(tag)
+    if (bit === undefined) continue
 
-    for (const review of productReviews) {
-      if (!review.tags.includes(tag)) continue
-
-      if (review.is_recommended === 1) {
-        tagLike++
-      } else {
-        tagNotLike++
-      }
-    }
+    const [tagLike, tagTotal] = counts(buckets, bit)
+    const tagNotLike = tagTotal - tagLike
 
     // Laplace smoothing
     const pTagGivenLike = (tagLike + 1) / (numLike + 2)
@@ -55,27 +55,24 @@ function computeBayes(productReviews, userTags) {
   return likeScore / totalScore
 }
 
-function computeBeta(productReviews, userTags) {
-  const subset = productReviews.filter(r =>
-    userTags.every(t => r.tags.includes(t))
-  )
-
-  let k = 0
-  for (const review of subset) {
-    k += review.is_recommended
-  }
-  const n = subset.length
-
+function computeBeta(buckets, mask) {
+  const [k, n] = counts(buckets, mask)
   return { alpha: k + 1, beta: n - k + 1, k, n }
 }
 
 export async function POST(req) {
-  const { userTags } = await req.json()
+  const body = await req.json().catch(() => ({}))
+  const userTags = Array.isArray(body.userTags)
+    ? body.userTags.filter(tag => TAG_BIT.has(tag))
+    : []
+
+  let mask = 0
+  for (const tag of userTags) mask |= TAG_BIT.get(tag)
 
   const results = products.map(product => {
-    const productReviews = reviews.filter(r => r.product_id === product.product_id)
-    const bayes_p = computeBayes(productReviews, userTags)
-    const { alpha, beta, k, n } = computeBeta(productReviews, userTags)
+    const buckets = STATS[product.product_id] ?? {}
+    const bayes_p = computeBayes(buckets, userTags)
+    const { alpha, beta, k, n } = computeBeta(buckets, mask)
 
     return {
       product_id:   product.product_id,
