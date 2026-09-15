@@ -272,7 +272,7 @@ export default function Home() {
       {/* selector */}
       <div className="bg-white rounded-2xl p-8 shadow-sm border border-stone-100 max-w-lg w-full mb-6">
         <p className="text-xs text-stone-400 tracking-widest uppercase mb-1">Your Skin Profile</p>
-        <p className="text-xs text-stone-300 mb-4">Dry, oily and combination are one-of — pick any number of concerns.</p>
+        <p className="text-xs text-stone-300 mb-4">Pick either dry, oily, or combination skin, and/or any number of concerns.</p>
         <div className="flex flex-wrap gap-3">
           {SKIN_KEYWORDS.map(kw => (
             <button
